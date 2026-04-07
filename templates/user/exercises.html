@@ -1,0 +1,153 @@
+{% extends "user/base.html" %}
+
+{% block title %}Exercises{% endblock %}
+
+{% block extra_styles %}
+.exercise-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.exercise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.exercise-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    border-left: 5px solid #2A9D8F;
+    transition: all 0.3s;
+}
+
+.exercise-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.exercise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.exercise-name {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.exercise-difficulty {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.beginner {
+    background: #2A9D8F;
+    color: white;
+}
+
+.intermediate {
+    background: #E9C46A;
+    color: #333;
+}
+
+.advanced {
+    background: #E76F51;
+    color: white;
+}
+
+.exercise-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.exercise-target {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.exercise-target i {
+    color: #2A9D8F;
+}
+
+.no-exercises {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+}
+
+.no-exercises i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #2A9D8F;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e0f7fa 100%);
+}
+{% endblock %}
+
+{% block content %}
+<div class="exercise-container">
+    <h2>Your Recommended Exercises</h2>
+    
+    <div class="exercise-list">
+        {% for exercise in exercises %}
+        <div class="exercise-card" style="animation: fadeIn 0.3s ease-out {{ loop.index * 0.1 }}s both;">
+            <div class="exercise-header">
+                <div class="exercise-name">
+                    {% if exercise.category == 'Muscle Gain' %}
+                    <i class="fas fa-dumbbell"></i>
+                    {% elif exercise.category == 'Cardio' %}
+                    <i class="fas fa-running"></i>
+                    {% else %}
+                    <i class="fas fa-heartbeat"></i>
+                    {% endif %}
+                    {{ exercise.name }}
+                </div>
+                <span class="exercise-difficulty {{ exercise.difficulty.lower() }}">
+                    {{ exercise.difficulty }}
+                </span>
+            </div>
+            <div class="exercise-details">
+                <div class="exercise-target">
+                    <i class="fas fa-bullseye"></i>
+                    Targets: {{ exercise.body_part|replace('_', ' ')|title }}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="no-exercises">
+            <i class="fas fa-info-circle"></i>
+            <p>No exercises match your current goal.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

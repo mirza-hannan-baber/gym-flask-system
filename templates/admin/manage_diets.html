@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Diets{% endblock %}
+
+{% block content %}
+<!-- Add Diet Card -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fas fa-utensils me-2"></i>Add New Diet Plan</h5>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('admin.add_diet') }}">
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <input type="text" class="form-control" name="name" placeholder="Diet Plan Name" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="number" class="form-control" name="calories" placeholder="Calories" min="0" required>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" name="category" required>
+                        <option value="" selected disabled>Select Category</option>
+                        <option value="Weight Loss">Weight Loss</option>
+                        <option value="Muscle Gain">Muscle Gain</option>
+                        <option value="Endurance">Endurance</option>
+                        <option value="Flexibility">Flexibility</option>
+                    </select>
+                </div>
+                <div class="col-md-12">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-plus me-2"></i> Add Diet
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Diets Table -->
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-utensils me-2"></i>All Diet Plans</h5>
+        <div class="input-group" style="width: 250px;">
+            <span class="input-group-text"><i class="fas fa-search"></i></span>
+            <input type="text" class="form-control" placeholder="Search diets..." id="searchInput">
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Calories</th>
+                        <th>Category</th>
+                        <th>Created By</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for diet in diets %}
+                    <tr>
+                        <td>{{ diet.id }}</td>
+                        <td>{{ diet.name }}</td>
+                        <td>{{ diet.calories }}</td>
+                        <td>{{ diet.category }}</td>
+                        <td>{{ diet.user.username if diet.user else 'Unknown' }}</td>
+                        <td>
+                            <a href="{{ url_for('admin.edit_diet', diet_id=diet.id) }}" class="btn btn-sm btn-primary btn-action">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <a href="{{ url_for('admin.delete_diet', diet_id=diet.id) }}" class="btn btn-sm btn-danger btn-action" onclick="return confirm('Are you sure you want to delete this diet plan?')">
+                                <i class="fas fa-trash"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">No diet plans found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+/* Dashboard Content */
+.dashboard-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Table Styles */
+.table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Diet Specific Styles */
+.btn-action {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    margin: 2px;
+}
+{% endblock %}
+
+{% block extra_scripts %}
+// Search functionality
+const searchInput = document.getElementById('searchInput');
+const tableRows = document.querySelectorAll('.table tbody tr');
+
+searchInput.addEventListener('input', function () {
+    const searchTerm = this.value.toLowerCase();
+    tableRows.forEach(row => {
+        const name = row.cells[1].textContent.toLowerCase();
+        const category = row.cells[3].textContent.toLowerCase();
+        if (name.includes(searchTerm) || category.includes(searchTerm)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});
+{% endblock %}

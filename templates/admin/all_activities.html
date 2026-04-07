@@ -1,0 +1,37 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}All Activities{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <h4 class="mb-4">All Activities</h4>
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th class="px-3 py-2">User ID</th>
+                            <th class="px-3 py-2">Action</th>
+                            <th class="px-3 py-2">Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for activity in activities %}
+                        <tr>
+                            <td class="px-3 py-2">{{ activity.user_id }}</td>
+                            <td class="px-3 py-2">{{ activity.action }}</td>
+                            <td class="px-3 py-2">{{ activity.formatted_time }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td class="px-3 py-3 text-muted" colspan="3">No activities found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

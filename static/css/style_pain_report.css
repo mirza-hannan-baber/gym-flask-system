@@ -1,0 +1,89 @@
+/* Pain Reports Container */
+.pain-reports-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Header Styling */
+.pain-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.pain-header h1 {
+    color: #264653;
+    font-size: 2rem;
+    margin-top: 0.5rem;
+}
+
+/* Pain Card Design */
+.pain-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-top: 4px solid #2A9D8F;
+}
+
+.pain-card.severe {
+    border-top-color: #e63946;
+}
+
+.pain-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.pain-date {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.pain-level-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    background: #f8f9fa;
+}
+
+/* Color-coded pain levels */
+.level-1, .level-2, .level-3 { color: #2A9D8F; }  /* Green */
+.level-4, .level-5, .level-6 { color: #ffb703; }  /* Yellow */
+.level-7, .level-8, .level-9, .level-10 { 
+    color: #e63946;             /* Red */
+    background: #fff5f5 !important;
+}
+
+/* Body Part Styling */
+.pain-card-body {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.body-part-icon i {
+    font-size: 1.8rem;
+    color: #2A9D8F;
+}
+
+.body-part-title {
+    margin: 0;
+    color: #264653;
+    font-size: 1.4rem;
+}
+
+/* Back Button */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    color: #2A9D8F;
+    text-decoration: none;
+    margin-bottom: 1rem;
+}
+.back-btn:hover {
+    text-decoration: underline;
+}

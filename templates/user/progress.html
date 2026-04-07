@@ -1,0 +1,78 @@
+{% extends "user/base.html" %}
+
+{% block title %}Progress{% endblock %}
+
+{% block extra_styles %}
+.table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+}
+{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Your Progress</h5>
+    </div>
+    <div class="card-body">
+        <p class="text-muted">Tracking your journey towards: <strong>{{ current_user.goal|replace('_',' ')|title }}</strong></p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Progress Metrics</h5>
+        <div class="input-group" style="width: 250px;">
+            <span class="input-group-text"><i class="fas fa-search"></i></span>
+            <input type="text" class="form-control" placeholder="Search metrics..." id="searchInput">
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Weight (kg)</th>
+                        <th>Workouts Completed</th>
+                        <th>Calories Burned</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in progress_records %}
+                    <tr>
+                        <td>{{ record.date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ record.weight }}</td>
+                        <td>{{ record.workouts_completed }}</td>
+                        <td>{{ record.calories_burned }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">No progress data available yet</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const searchInput = document.getElementById('searchInput');
+const tableRows = document.querySelectorAll('.table tbody tr');
+
+searchInput.addEventListener('input', function () {
+    const searchTerm = this.value.toLowerCase();
+    tableRows.forEach(row => {
+        const date = row.cells[0].textContent.toLowerCase();
+        if (date.includes(searchTerm)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %}

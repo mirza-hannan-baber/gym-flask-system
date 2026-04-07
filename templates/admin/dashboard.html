@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="fas fa-crown me-2"></i>Dashboard Overview</h1>
+
+<!-- Stats Cards -->
+<div class="row">
+    <div class="col-md-3">
+        <div class="stat-card bg-primary">
+            <i class="fas fa-users"></i>
+            <h3>Total Users</h3>
+            <p>{{ total_users }}</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-success">
+            <i class="fas fa-user-plus"></i>
+            <h3>New This Week</h3>
+            <p>{{ new_users_week }}</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-info">
+            <i class="fas fa-dumbbell"></i>
+            <h3>Exercises</h3>
+            <p>{{ exercise_count }}</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-warning">
+            <i class="fas fa-utensils"></i>
+            <h3>Diet Plans</h3>
+            <p>{{ diet_count }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="card mt-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h5>
+        <a href="{{ url_for('admin.all_activities') }}" class="btn btn-sm btn-outline-primary">View All</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for activity in recent_activities %}
+                    <tr>
+                        <td>
+                            <img src="{{ activity.user.get_profile_pic_url() }}" class="rounded-circle me-2" width="30" height="30">
+                            {{ activity.user.username }}
+                        </td>
+                        <td>{{ activity.action }}</td>
+                        <td>{{ activity.formatted_time }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center">No recent activities</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+/* Stats Cards */
+.stat-card {
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    color: white;
+    margin-bottom: 20px;
+    height: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card i {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.stat-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    padding: 20px 20px 20px 40px; /* Added more left padding to shift content further right */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Table Styles */
+.table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+}
+{% endblock %}

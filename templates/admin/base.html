@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+    --sidebar-width: 250px; /* Reduced from 280px to 250px */
+    --sidebar-collapsed-width: 60px; /* Reduced from 80px to 60px */
+    --topnav-height: 60px;
+    --transition-speed: 0.3s;
+}
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styles */
+        .admin-sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #2c3e50;
+            color: white;
+            transition: all var(--transition-speed) ease;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-collapsed {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--topnav-height);
+            transition: all var(--transition-speed) ease;
+            overflow: hidden;
+        }
+
+        .sidebar-nav {
+            padding: 20px 0;
+            list-style: none;
+        }
+
+        .sidebar-nav a {
+            padding: 12px 15px;
+            color: #b7c0cd;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .sidebar-nav i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-footer {
+            padding: 15px;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-sidebar {
+            padding: 12px 15px;
+            color: #b7c0cd;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            width: 100%;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-sidebar:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .btn-sidebar i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-sidebar span {
+            font-size: 1rem;
+        }
+
+        .sidebar-collapsed .sidebar-header {
+            height: 0;
+            padding: 0;
+            opacity: 0;
+        }
+
+        .sidebar-collapsed .sidebar-nav a span,
+        .sidebar-collapsed .btn-sidebar span {
+            display: none;
+        }
+
+        .sidebar-collapsed .sidebar-nav a,
+        .sidebar-collapsed .btn-sidebar {
+            justify-content: center;
+        }
+
+        .sidebar-collapsed .sidebar-nav i,
+        .sidebar-collapsed .btn-sidebar i {
+            margin-right: 0;
+            font-size: 1.5rem;
+        }
+
+        .sidebar-collapsed .btn-sidebar:hover i {
+            transform: scale(1.1);
+        }
+
+        .sidebar-collapsed .close-sidebar {
+            display: block;
+            margin: 0 auto;
+        }
+
+        .sidebar-show .sidebar-header {
+            height: var(--topnav-height);
+            padding: 15px;
+            opacity: 1;
+        }
+
+        /* Profile Dropdown */
+        .profile-picture {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .profile-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            min-width: 200px;
+        }
+
+        .profile-upload-label {
+            cursor: pointer;
+            display: block;
+            padding: 8px 16px;
+        }
+
+        .profile-upload-label:hover {
+            background-color: #f8f9fa;
+        }
+
+        #profile-pic-input {
+            display: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            transition: all var(--transition-speed) ease;
+            min-height: 100vh;
+            padding-top: var(--topnav-height);
+            padding-left: 20px;
+            /* Added padding to shift content right */
+        }
+
+        .content-expanded {
+            margin-left: var(--sidebar-collapsed-width);
+            padding-left: 20px;
+            /* Ensure padding remains when sidebar is collapsed */
+        }
+
+        .content-full {
+            margin-left: 0;
+            padding-left: 20px;
+            /* Ensure padding remains when sidebar is fully hidden */
+        }
+
+        /* Top Navigation */
+        .admin-topnav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: var(--sidebar-width);
+            height: var(--topnav-height);
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 900;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .topnav-expanded {
+            left: var(--sidebar-collapsed-width);
+        }
+
+        .topnav-full {
+            left: 0;
+        }
+
+        /* Toggle Button */
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            color: #6c757d;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar-show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .admin-topnav {
+                left: 0;
+            }
+
+            .admin-sidebar {
+                display: flex;
+                align-items: center;
+            }
+        }
+
+            {% block extra_styles %}
+            {% endblock %}
+    </style>
+</head>
+
+<body>
+    <div class="admin-wrapper">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h3 class="mb-0">Admin Panel</h3>
+                <button class="close-sidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li>
+                    <a href="{{ url_for('admin.dashboard') }}"
+                        class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('admin.manage_users') }}"
+                        class="{% if request.endpoint == 'admin.manage_users' %}active{% endif %}">
+                        <i class="fas fa-users-cog"></i>
+                        <span>Manage Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('admin.manage_exercises') }}"
+                        class="{% if request.endpoint == 'admin.manage_exercises' %}active{% endif %}">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Manage Exercises</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('admin.manage_diets') }}"
+                        class="{% if request.endpoint == 'admin.manage_diets' %}active{% endif %}">
+                        <i class="fas fa-utensils"></i>
+                        <span>Manage Diets</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="{{ url_for('auth.logout') }}" class="btn-sidebar">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navbar -->
+            <nav class="admin-topnav">
+                <div class="nav-left">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                <div class="nav-right">
+                    <div class="profile-dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
+                            id="profileDropdown" data-bs-toggle="dropdown">
+                            <img src="{{ current_user.get_profile_pic_url() }}" class="profile-picture me-2"
+                                id="admin-profile-pic">
+                            <span>{{ current_user.username }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <form id="profile-pic-form" action="{{ url_for('admin.update_profile_pic') }}"
+                                    method="post" enctype="multipart/form-data">
+                                    <label class="dropdown-item profile-upload-label">
+                                        <i class="fas fa-camera me-2"></i> Change Photo
+                                        <input type="file" id="profile-pic-input" name="profile_pic" accept="image/*">
+                                    </label>
+                                </form>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('auth.logout') }}">
+                                    <i class="fas fa-sign-out-alt me-2"></i> Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page-specific content -->
+            <div class="dashboard-container">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const sidebar = document.querySelector('.admin-sidebar');
+            const mainContent = document.querySelector('.main-content');
+            const topnav = document.querySelector('.admin-topnav');
+            const toggleBtn = document.querySelector('.sidebar-toggle');
+            const closeBtn = document.querySelector('.close-sidebar');
+            const sidebarHeader = document.querySelector('.sidebar-header');
+
+            // Profile picture upload functionality
+            const profilePicInput = document.getElementById('profile-pic-input');
+            if (profilePicInput) {
+                profilePicInput.addEventListener('change', function () {
+                    if (this.files && this.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            document.getElementById('admin-profile-pic').src = e.target.result;
+                        }
+                        reader.readAsDataURL(this.files[0]);
+                        document.getElementById('profile-pic-form').submit();
+                    }
+                });
+            }
+
+            // Toggle sidebar collapse/expand
+            toggleBtn.addEventListener('click', function () {
+                if (window.innerWidth > 992) {
+                    sidebar.classList.toggle('sidebar-collapsed');
+                    mainContent.classList.toggle('content-expanded');
+                    topnav.classList.toggle('topnav-expanded');
+                    if (!sidebar.classList.contains('sidebar-collapsed')) {
+                        sidebarHeader.style.height = 'var(--topnav-height)';
+                        sidebarHeader.style.padding = '15px';
+                        sidebarHeader.style.opacity = '1';
+                    }
+                } else {
+                    sidebar.classList.toggle('sidebar-show');
+                }
+            });
+
+            // Close sidebar completely
+            closeBtn.addEventListener('click', function () {
+                if (window.innerWidth > 992) {
+                    sidebar.classList.add('sidebar-collapsed');
+                    mainContent.classList.add('content-full');
+                    topnav.classList.add('topnav-full');
+                    sidebarHeader.style.height = '0';
+                    sidebarHeader.style.padding = '0';
+                    sidebarHeader.style.opacity = '0';
+                } else {
+                    sidebar.classList.remove('sidebar-show');
+                }
+            });
+
+            // Responsive behavior
+            function handleResize() {
+                if (window.innerWidth <= 992) {
+                    sidebar.classList.add('sidebar-collapsed');
+                    sidebar.classList.remove('sidebar-show');
+                    mainContent.classList.add('content-full');
+                    topnav.classList.add('topnav-full');
+                } else {
+                    sidebar.classList.remove('sidebar-collapsed');
+                    mainContent.classList.remove('content-full');
+                    topnav.classList.remove('topnav-full');
+                }
+            }
+
+            // Initial check
+            handleResize();
+            window.addEventListener('resize', handleResize);
+
+            {% block extra_scripts %} {% endblock %}
+        });
+    </script>
+</body>
+
+</html>

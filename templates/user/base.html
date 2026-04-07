@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fitness Analyzer{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2A9D8F;
+            --secondary: #264653;
+            --accent: #E9C46A;
+            --danger: #E76F51;
+            --light: #F8F9FA;
+            --dark: #212529;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 60px; /* Space for bottom navbar on mobile */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link.active {
+            background-color: var(--primary);
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+        }
+
+        .card-header {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Bottom Navbar for Mobile */
+        .bottom-navbar {
+            display: none;
+            background-color: var(--secondary);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 10px 0;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .bottom-nav-links {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                display: none; /* Hide top navbar on mobile */
+            }
+            .bottom-navbar {
+                display: block; /* Show bottom navbar on mobile */
+            }
+            .nav-link {
+                flex-direction: column;
+                text-align: center;
+                padding: 5px;
+                font-size: 0.8rem;
+            }
+        }
+
+        {% block extra_styles %}{% endblock %}
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <i class="fas fa-dumbbell"></i>
+            Fitness Analyzer
+        </a>
+        <div class="nav-links">
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('user.dashboard') }}" class="nav-link {% if request.endpoint == 'user.dashboard' %}active{% endif %}">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="{{ url_for('user.profile') }}" class="nav-link {% if request.endpoint == 'user.profile' %}active{% endif %}">
+                <i class="fas fa-user-cog"></i> Profile
+            </a>
+            <a href="{{ url_for('user.exercises') }}" class="nav-link {% if request.endpoint == 'user.exercises' %}active{% endif %}">
+                <i class="fas fa-dumbbell"></i> Exercises
+            </a>
+            <a href="{{ url_for('user.diet') }}" class="nav-link {% if request.endpoint == 'user.diet' %}active{% endif %}">
+                <i class="fas fa-utensils"></i> Diets
+            </a>
+            <a href="{{ url_for('user.progress') }}" class="nav-link {% if request.endpoint == 'user.progress' %}active{% endif %}">
+                <i class="fas fa-chart-line"></i> Progress
+            </a>
+            <a href="{{ url_for('auth.logout') }}" class="nav-link">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Bottom Navigation Bar for Mobile -->
+    <nav class="bottom-navbar">
+        <div class="bottom-nav-links">
+            <a href="{{ url_for('user.dashboard') }}" class="nav-link {% if request.endpoint == 'user.dashboard' %}active{% endif %}">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="{{ url_for('user.profile') }}" class="nav-link {% if request.endpoint == 'user.profile' %}active{% endif %}">
+                <i class="fas fa-user-cog"></i> Profile
+            </a>
+            <a href="{{ url_for('user.exercises') }}" class="nav-link {% if request.endpoint == 'user.exercises' %}active{% endif %}">
+                <i class="fas fa-dumbbell"></i> Exercises
+            </a>
+            <a href="{{ url_for('user.diet') }}" class="nav-link {% if request.endpoint == 'user.diet' %}active{% endif %}">
+                <i class="fas fa-utensils"></i> Diets
+            </a>
+            <a href="{{ url_for('user.progress') }}" class="nav-link {% if request.endpoint == 'user.progress' %}active{% endif %}">
+                <i class="fas fa-chart-line"></i> Progress
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

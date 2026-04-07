@@ -1,0 +1,151 @@
+{% extends "user/base.html" %}
+
+{% block title %}Diets{% endblock %}
+
+{% block extra_styles %}
+.diet-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.diet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.diet-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    border-left: 5px solid #E9C46A;
+    transition: all 0.3s;
+}
+
+.diet-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.diet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.diet-name {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.diet-category {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: #E9C46A;
+    color: #333;
+}
+
+.diet-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.diet-info {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.diet-calories {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #2A9D8F;
+    font-weight: 600;
+}
+
+.no-diets {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+}
+
+.no-diets i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #E9C46A;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e0f7fa 100%);
+}
+{% endblock %}
+
+{% block content %}
+<div class="diet-container">
+    <h2>Your Recommended Diet Plans</h2>
+    
+    <div class="diet-list">
+        {% for diet in diets %}
+        <div class="diet-card" style="animation: fadeIn 0.3s ease-out {{ loop.index * 0.1 }}s both;">
+            <div class="diet-header">
+                <div class="diet-name">
+                    {% if diet.category == 'Healthy' %}
+                    <i class="fas fa-leaf"></i>
+                    {% elif diet.category == 'Low Carb' %}
+                    <i class="fas fa-bread-slice"></i>
+                    {% else %}
+                    <i class="fas fa-utensils"></i>
+                    {% endif %}
+                    {{ diet.name }}
+                </div>
+                <span class="diet-category">
+                    {{ diet.category }}
+                </span>
+            </div>
+            <div class="diet-details">
+                <div class="diet-info">
+                    {{ diet.suitable_for|title }}
+                </div>
+                {% if diet.description %}
+                <div class="diet-info">
+                    {{ diet.description }}
+                </div>
+                {% endif %}
+                {% if diet.calories %}
+                <div class="diet-calories">
+                    <i class="fas fa-fire"></i>
+                    {{ diet.calories }} calories/day
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="no-diets">
+            <i class="fas fa-info-circle"></i>
+            <p>No diet plans match your current goal.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

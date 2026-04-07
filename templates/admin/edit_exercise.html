@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Exercise{% endblock %}
+
+{% block content %}
+<div class="card edit-card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-dumbbell me-2"></i>Edit Exercise</h5>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('admin.edit_exercise', exercise_id=exercise.id) }}">
+            <div class="mb-3">
+                <label class="form-label">Exercise Name</label>
+                <input type="text" class="form-control" name="name" value="{{ exercise.name }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select class="form-select" name="category" required>
+                    <option value="Weight Loss" {% if exercise.category == 'Weight Loss' %}selected{% endif %}>Weight Loss</option>
+                    <option value="Muscle Gain" {% if exercise.category == 'Muscle Gain' %}selected{% endif %}>Muscle Gain</option>
+                    <option value="Endurance" {% if exercise.category == 'Endurance' %}selected{% endif %}>Endurance</option>
+                    <option value="Flexibility" {% if exercise.category == 'Flexibility' %}selected{% endif %}>Flexibility</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Difficulty</label>
+                <select class="form-select" name="difficulty" required>
+                    <option value="Beginner" {% if exercise.difficulty == 'Beginner' %}selected{% endif %}>Beginner</option>
+                    <option value="Intermediate" {% if exercise.difficulty == 'Intermediate' %}selected{% endif %}>Intermediate</option>
+                    <option value="Advanced" {% if exercise.difficulty == 'Advanced' %}selected{% endif %}>Advanced</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Calories</label>
+                <input type="number" class="form-control" name="calories" value="{{ exercise.calories }}" min="0" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Body Part</label>
+                <input type="text" class="form-control" name="body_part" value="{{ exercise.body_part }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Safe For</label>
+                <input type="text" class="form-control" name="safe_for" value="{{ exercise.safe_for or '' }}" placeholder="e.g., back pain, knee issues">
+            </div>
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-save">
+                    <i class="fas fa-save me-2"></i> Save Changes
+                </button>
+                <a href="{{ url_for('admin.manage_exercises') }}" class="btn btn-secondary">
+                    <i class="fas fa-times me-2"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+/* Edit Form Styles */
+.dashboard-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.edit-card {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.edit-card .card-header {
+    background-color: #6610f2;
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #6610f2;
+    box-shadow: 0 0 0 0.2rem rgba(102, 16, 242, 0.25);
+}
+
+.btn-save {
+    background-color: #28a745;
+    border: none;
+}
+
+.btn-save:hover {
+    background-color: #218838;
+}
+{% endblock %}

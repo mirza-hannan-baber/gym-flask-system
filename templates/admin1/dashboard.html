@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <h1><i class="fas fa-crown"></i> Admin Dashboard</h1>
+    
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <p>{{ total_users }}</p>
+        </div>
+    </div>
+    
+    <div class="admin-links">
+        <a href="{{ url_for('admin.manage_users') }}" class="admin-link">
+            <i class="fas fa-users"></i> Manage Users
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,92 @@
+{% extends "user/base.html" %}
+
+{% block title %}Pain Reports{% endblock %}
+
+{% block extra_styles %}
+.pain-report-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.pain-report-item {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #e76f51;
+}
+
+.pain-report-item .content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pain-report-item .body-part {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.pain-report-item .details {
+    display: flex;
+    gap: 15px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.pain-report-item .pain-level {
+    color: #e76f51;
+    font-weight: bold;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #e76f51;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.delete-btn:hover {
+    background: rgba(231, 111, 81, 0.1);
+}
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Your Pain Reports</h2>
+    
+    <div class="pain-report-list">
+        {% for pain in pains %}
+        <div class="pain-report-item">
+            <div class="content">
+                <div class="body-part">
+                    {{ pain.get_emoji() }} {{ pain.body_part|replace('_', ' ')|title }}
+                </div>
+                <div class="details">
+                    <span>{{ pain.report_date.strftime('%d %b %Y') }}</span>
+                    <span class="pain-level">{{ pain.pain_level }}/10 Pain Level</span>
+                </div>
+            </div>
+            <form method="POST" action="{{ url_for('user.delete_pain', pain_id=pain.id) }}" onsubmit="return confirm('Are you sure?');">
+                <button type="submit" class="delete-btn">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </form>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            No pain reports found.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
